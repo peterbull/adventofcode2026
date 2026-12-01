@@ -1,0 +1,33 @@
+#!/usr/local/bin/dyalogscript
+
+lines ← ⊃⎕NGET '../inputs/dayone.txt' 1
+
+{⍺, ⍵}⌸lines
+
+parsed ← ⎕VFI¨lines
+
+numberVectors ← {2⊃⍵}¨parsed
+∊numberVectors
+
+counts← {⍺,≢⍵}⌸numberVectors
+
+order← ⍒counts[;2]
+
+sorted← counts[order;]
+
+topThree← 3↑sorted
+
+topnums←topThree[;1] 
+
+answer ← ×/ topnums
+
+bottomThree ← ¯3↑sorted
+
+bottomNums ← bottomThree[;1] 
+
+answertwo ← ×/ bottomNums 
+
+⎕ ← answer 
+⎕ ← answertwo
+
+
