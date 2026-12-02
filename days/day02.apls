@@ -1,0 +1,35 @@
+#!/usr/local/bin/dyalogscript
+
+
+
+lines ← ⊃⎕NGET '../inputs/daytwo.txt' 1
+targ_str ← ⊃lines
+movement_pattern ← 'roygbv' 
+pattern_len ← ⍴ movement_pattern 
+
+∇ total ← TravelSum targ_str;targ_char;targ_idx;distance;curr
+    total ← 0
+    curr ← movement_pattern[1]
+    :For targ_char :In targ_str
+      targ_idx ← movement_pattern ⍳ targ_char
+      relative_dist ← {(movement_pattern ⍳ ⍵) < targ_idx : (targ_idx - (movement_pattern ⍳ curr)) 
+        ((pattern_len - (movement_pattern ⍳ curr)) + (targ_idx))} 
+      dist ← {⍵ = targ_char : pattern_len 
+        relative_dist ⍵ }
+
+      distance ← dist curr 
+      total ← total + distance
+      curr ← targ_char 
+    :EndFor
+∇
+
+answer ← TravelSum targ_str
+order ← 'rvbgyo'
+
+idxs ← order ⍋ targ_str 
+sorted_str ← targ_str[idxs]
+
+answertwo ← TravelSum sorted_str
+
+⎕ ← answer 
+⎕ ← answertwo
