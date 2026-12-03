@@ -1,7 +1,5 @@
 #!/usr/local/bin/dyalogscript
 
-
-
 lines ← ⊃⎕NGET '../inputs/daytwo.txt' 1
 targ_str ← ⊃lines
 movement_pattern ← 'roygbv' 

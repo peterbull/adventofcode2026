@@ -1,0 +1,43 @@
+#!/usr/local/bin/dyalogscript
+
+
+lines ← ⊃⎕NGET '../inputs/daythree.txt' 2
+grid ← ('#'∘=)lines
+
+square_count ← { 
+  n ← ⍵ 
+  tl ← (-n) (-n)↓⍺
+  tr ← (-n) (n)↓⍺
+  bl ← (n) (-n)↓⍺
+  br ← (n) (n)↓⍺
+  +/, tl × tr × bl × br
+}
+
+max_n ← (⌊/⍴grid) - 1 ⍝ grab min dimension 
+res_arr ← (⊂grid) square_count ¨⍳max_n
+answer ← +/ res_arr
+
+⍝ pt. 2
+trees ← {r ← ⊃⍵ ⋄ c ← 2⊃⍵ ⋄ r + (c × 0J1 ) }¨⍸grid ⍝ convert to imaginary, real is row, i is col
+
+⍝ subtract as outer product, every tree coord minus every other tree coord, every possible vector that would be the beginning of a square
+vecs ← trees ∘.- trees 
+
+⍝ this is a little bit easier to keep in the head as full matrices though
+c2 ← trees ∘.⊣ trees ⍝ keep left arg (transpose)
+c1 ← trees ∘.⊢ trees ⍝ keep right arg
+
+⍝ this is describing a movement, not any corners
+turned ← vecs × 0J¯1
+c3 ← c2 + turned
+c4 ← c1 + turned 
+in3 ←  c3 ∊ trees 
+in4 ← c4 ∊ trees
+
+square_arr ← in3 ∧ in4 ∧ c1 ≠ c2
+answertwo ← (+/, square_arr) ÷ 4
+
+⎕ ← answer 
+⎕ ← answertwo
+
+
