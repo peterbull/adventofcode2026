@@ -1,0 +1,5 @@
+*.ipynb linguist-vendored
+
+*.aplf linguist-language=APL
+*.apln linguist-language=APL
+*.apls linguist-language=APL
