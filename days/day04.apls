@@ -14,18 +14,31 @@ answer ← +/ min_instruction_len ¨ lines
 ⎕ ← answer
 
 ⍝ part 2 
+⍝ big_barcode ← ∊ lines
+⍝
+⍝ groups ← {
+⍝   ≢∪(⍵ ~ '?')
+⍝ } 
+⍝
+⍝ barcode_ok ← { 
+⍝   big_p ← ⍺
+⍝   big_barcode ← ⍵
+⍝   ∧/1≥(big_p|¯1+⍳≢big_barcode) groups⌸big_barcode
+⍝ }
+⍝
+⍝ find ← {(⍵ barcode_ok ⍺): ⍵ ⋄ ⍺ ∇ ⍵ + 1}
+⍝ answer2 ← big_barcode find 1
+⍝ ⎕ ← answer2 
+
+⍝ better vector answer for part 2
 big_barcode ← ∊ lines
+big_k ← big_barcode ≠ '?'
 
-groups ← {
-  ≢∪(⍵ ~ '?')
-} 
+conflict_arr ← {∨/ ((-⍵)↓big_k) ∧ (⍵↓ big_k) ∧ ((-⍵)↓big_barcode) ≠ ⍵ ↓ big_barcode} ¨ ⍳¯1 + ≢big_barcode
 
-barcode_ok ← { 
-  big_p ← ⍺
-  big_barcode ← ⍵
-  ∧/1≥(big_p|¯1+⍳≢big_barcode) groups⌸big_barcode
-}
+n ← ≢ big_barcode
 
-find ← {(⍵ barcode_ok ⍺): ⍵ ⋄ ⍺ ∇ ⍵ + 1}
-answer2 ← big_barcode find 1
-⎕ ← answer2 
+p_ok ← {~∨/conflict_arr[⍵×⍳⌊(n-1)÷⍵]}
+
+answer2 ← ⊃⍸ p_ok¨⍳ n
+⎕ ← answer2
