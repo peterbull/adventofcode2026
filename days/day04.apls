@@ -12,3 +12,20 @@ min_instruction_len ← {
 
 answer ← +/ min_instruction_len ¨ lines
 ⎕ ← answer
+
+⍝ part 2 
+big_barcode ← ∊ lines
+
+groups ← {
+  ≢∪(⍵ ~ '?')
+} 
+
+barcode_ok ← { 
+  big_p ← ⍺
+  big_barcode ← ⍵
+  ∧/1≥(big_p|¯1+⍳≢big_barcode) groups⌸big_barcode
+}
+
+find ← {(⍵ barcode_ok ⍺): ⍵ ⋄ ⍺ ∇ ⍵ + 1}
+answer2 ← big_barcode find 1
+⎕ ← answer2 
