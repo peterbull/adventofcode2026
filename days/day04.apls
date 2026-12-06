@@ -1,0 +1,14 @@
+#!/usr/local/bin/dyalogscript
+
+lines ← ⊃⎕NGET '../inputs/dayfour.txt' 1
+
+min_instruction_len ← {
+ k ← ⍵ ≠ '?'
+ conflict ← (k ∘.∧ k) ∧ ⍵ ∘.≠ ⍵
+ i ← ⍳≢ ⍵ 
+ gaps ← |(,conflict)/,i∘.-i 
+ ⊃⍸~∨/0=(i)∘.|gaps 
+}
+
+answer ← +/ min_instruction_len ¨ lines
+⎕ ← answer
