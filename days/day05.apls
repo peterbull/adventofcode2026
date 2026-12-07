@@ -1,0 +1,38 @@
+#!/usr/local/bin/dyalogscript
+
+append ← {⍺=0: ⍵ ⋄ ⍎(⍕⍺),⍕⍵}
+multiply ← {⍺ × ⍵}
+divide_floor ← {⌊(⍺ ÷ ⍵)}
+replace ← {from to←⍵ ⋄ ⍎((⍕to)@((⍕from)∘=)) ⍕⍺}
+to_octal ← {10⊥((⌊1+8⍟1⌈⍵)⍴8)⊤⍵}
+bksp ← {⌊⍵ ÷ 10}
+
+lines ← ⊃⎕NGET '../inputs/dayfive.txt' 1
+lines
+
+step ← {
+  ⍺=1:⍵ append 4
+  ⍺=2:⍵ multiply 9
+  ⍺=3:⍵ append 6
+  ⍺=4:⍵ divide_floor 2
+  ⍺=5:⍵ replace 1 9
+  ⍺=6:⍵ multiply 7
+  ⍺=7:⍵ replace 0 9 
+  ⍺=8:to_octal ⍵
+  ⍺=9:bksp ⍵
+  ⍺=10:⍵
+}
+
+line ← ⊃lines
+
+tokens ← (~line ∊ ' []')⊆line
+tokens ← tokens,⊂'none' 
+
+tok_idxs ← ⍳≢tokens 
+
+ops_matrix ← tok_idxs ∘., tok_idxs ∘., tok_idxs
+val_matrix ← {⊃step/(⌽⍵),0}¨ops_matrix
+
+v ← ∪,val_matrix
+answer ← +/v
+⎕ ← answer
