@@ -10,17 +10,15 @@ bksp ← {⌊⍵ ÷ 10}
 lines ← ⊃⎕NGET '../inputs/dayfive.txt' 1
 lines
 
-step ← {
-  ⍺=1:⍵ append 4
-  ⍺=2:⍵ multiply 9
-  ⍺=3:⍵ append 6
-  ⍺=4:⍵ divide_floor 2
-  ⍺=5:⍵ replace 1 9
-  ⍺=6:⍵ multiply 7
-  ⍺=7:⍵ replace 0 9 
-  ⍺=8:to_octal ⍵
-  ⍺=9:bksp ⍵
-  ⍺=10:⍵
+press ← {
+  t ← ⍺
+  t≡'oct':to_octal ⍵ 
+  t≡'bksp':bksp ⍵ 
+  t≡'none':⍵
+  '*'=⊃t:⍵ multiply ⍎1↓t
+  '/'=⊃t:⍵ divide_floor ⍎1↓t
+  '>'∊t:⍵ replace ⍎¨(~t∊'->')⊆t 
+  ⍵ append ⍎t
 }
 
 line ← ⊃lines
@@ -31,8 +29,10 @@ tokens ← tokens,⊂'none'
 tok_idxs ← ⍳≢tokens 
 
 ops_matrix ← tok_idxs ∘., tok_idxs ∘., tok_idxs
-val_matrix ← {⊃step/(⌽⍵),0}¨ops_matrix
+val_matrix ← {⊃press/(⌽tokens[⍵]),0}¨ops_matrix
 
 v ← ∪,val_matrix
 answer ← +/v
 ⎕ ← answer
+
+⍝ pt 2
