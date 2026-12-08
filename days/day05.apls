@@ -36,3 +36,20 @@ answer ← +/v
 ⎕ ← answer
 
 ⍝ pt 2
+
+safe ← {
+  r ← ⍺ press ⍵
+  4<≢⍕r:⍵
+  r
+}
+
+lookup_table ← tokens ∘.safe ¯1+⍳10000
+mask ← 10000↑1
+
+mask_fn ← {
+  1@(1+,⍺[;⍸⍵])⊢⍵
+}
+
+answer2 ← +/ ¯1+⍸(lookup_table (mask_fn⍣≡) mask)
+⎕ ← answer2
+
